@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<!-- Gallery — Abhishek Karmakar. Plain HTML; all styling is in style.css. -->
+<!-- class="gallery-page" switches this page to the black color scheme (see style.css) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery — Abhishek Karmakar</title>
+<meta name="description" content="Abhishek Karmakar: computational biomechanics of blood flow, thrombus mechanics, and peridynamics coupled with CFD.">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ============ NAVIGATION (same on every page; aria-current marks this page) ============ -->
+<header class="site-header">
+  <div class="wrap">
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav">
+      <a href="index.html">Home</a>
+      <a href="research.html">Research</a>
+      <a href="publications.html">Publications</a>
+      <a href="gallery.html" aria-current="page">Gallery</a>
+      <a href="code.html">Code</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="page-intro-noline">
+    <div class="wrap">
+      <h4>Some simulations from my research</h4>
+    </div>
+  </div>  
+
+    <!-- Featured Items -->
+    <div class="wrap">
+      <div class="gallery-masonry">
+        <figure class="gitem">
+          <div class="vwrap">
+            <video class="hover-play" src="videos/E_Full_Ingestion.mp4" poster="videos/E_Full_Ingestion_Poster.png"
+            muted loop playsinline preload="auto"></video>
+          </div>
+          <figcaption>In silico Thrombectomy (Full Ingestion).</figcaption>
+        </figure>
+
+        <figure class="gitem">
+          <div class="vwrap">
+            <video class="hover-play" src="videos/E_Partial_Ingestion.mp4" poster="videos/E_Partial_Ingestion_Poster.png"
+            muted loop playsinline preload="auto"></video>
+          </div>
+          <figcaption>In silico Thrombectomy (Partial Ingestion).</figcaption>
+        </figure>
+      </div>
+
+      <div class="gallery-masonry">
+        <figure class="gitem">
+          <div class="vwrap">
+            <video class="hover-play" src="videos/E_Homogeneous_Clot.mp4" poster="videos/E_Homogeneous_Clot_Poster.png"
+            muted loop playsinline preload="auto"></video>
+          </div>
+          <figcaption>Flow-induced delamination of a blood clot anchored inside a polycarbonate tube. <em>Leading</em> edge detachment under <em>homogeneous</em> material property assumptions.</figcaption>
+        </figure>
+
+        <figure class="gitem">
+          <div class="vwrap">
+            <video class="hover-play" src="videos/E_Heterogeneous_Clot.mp4" poster="videos/E_Heterogeneous_Clot_Poster.png"
+            muted loop playsinline preload="auto"></video>
+          </div>
+          <figcaption>Flow-induced delamination of a blood clot anchored inside a polycarbonate tube. <em>Trailing</em> edge detachment under <em>heterogeneous</em> material property assumptions.</figcaption>
+        </figure>
+      </div>
+
+      <div class="gallery-masonry">
+        <figure class="gitem">
+          <div class="vwrap">
+            <video class="hover-play" src="videos/E_Thrombus_Embolization_Demo.mp4" poster="videos/E_Thrombus_Embolization_Demo_Poster.png"
+            muted loop playsinline preload="auto"></video>
+          </div>
+          <figcaption>Simulation of thrombus embolization, capturing the interplay between fluid dynamics and thrombus mechanics, including adhesive and cohesive fracture. Flow is from left to right.</figcaption>
+        </figure>
+
+        <figure class="gitem">
+          <div class="vwrap">
+            <video class="hover-play" src="videos/E_Rausch.mp4" poster="videos/E_Rausch_Poster.png"
+            muted loop playsinline preload="auto"></video>
+          </div>
+          <figcaption>Peridynamics simulation of Mode I fracture of a blood clot.</figcaption>
+        </figure>
+
+        <figure class="gitem">
+          <div class="vwrap">
+            <video class="hover-play" src="videos/E_Tensile_Loading_Thin_Plates.mp4" poster="videos/E_Tensile_Loading_Thin_Plates_Poster.png"
+            muted loop playsinline preload="auto"></video>
+          </div>
+          <figcaption>Peridynamics simulation of tensile loading of thin plates.</figcaption>
+        </figure>
+
+        <figure class="gitem">
+          <div class="vwrap">
+            <video class="hover-play" src="videos/E_Non_Uniform_Adhesive_Fracture.mp4" poster="videos/E_Non_Uniform_Adhesive_Fracture_Poster.png"
+            muted loop playsinline preload="auto"></video>
+          </div>
+          <figcaption>Simulation of <em>non-uniform</em> adhesive fracture of a blood clot from its anchoring surface. Top showing evolution of stresses and bottom showing the progression of the damage front.</figcaption>
+        </figure>
+
+        <figure class="gitem">
+          <div class="vwrap">
+            <video class="hover-play" src="videos/E_Column_Under_Twist.mp4" poster="videos/E_Column_Under_Twist_Poster.png"
+            muted loop playsinline preload="auto"></video>
+          </div>
+          <figcaption>Peridynamic simulation of a column under twist. Particles are colored by displacements.</figcaption>
+        </figure>
+
+        <figure class="gitem">
+          <img src="videos/E_RBC_Cell_Free_Layer.jpg" alt="Red blood cell free zones in an expansion channel. Hematocrit (alphaRBC) = volume fraction of RBCs.">
+          <figcaption>Red blood cell free zones in an expansion channel. Hematocrit (alphaRBC) = volume fraction of RBCs.</figcaption>
+        </figure>
+
+      </div>
+    </div>
+</main>
+
+<!-- ============ FOOTER (same on every page) ============ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 Abhishek Karmakar</span>
+    <span>Last updated November 2026</span>
+  </div>
+</footer>
+<!-- ============ SCRIPTS ============ -->
+<script>
+  // Menu button on small screens
+  const t = document.querySelector('.nav-toggle'), n = document.getElementById('nav');
+  t.addEventListener('click', () => { const o = n.classList.toggle('open'); t.setAttribute('aria-expanded', o); });
+  // Gallery videos: play on hover (mouse) or on click/tap; click again to pause
+  document.querySelectorAll('video.hover-play').forEach(v => {
+    const box = v.parentElement;
+    v.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') v.play().catch(() => {}); });
+    v.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') v.pause(); });
+    v.addEventListener('click', () => { v.paused ? v.play().catch(() => {}) : v.pause(); });
+    v.addEventListener('play',  () => box.classList.add('playing'));
+    v.addEventListener('pause', () => box.classList.remove('playing'));
+  });
+</script>
+<script src="ripple.js"></script>
+</body>
+</html>

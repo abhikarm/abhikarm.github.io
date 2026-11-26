@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<!-- Research — Abhishek Karmakar. Plain HTML; all styling is in style.css. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research — Abhishek Karmakar</title>
+<meta name="description" content="Abhishek Karmakar: first-principles computational models of fracture, fluid–structure interaction, and multiphase blood flow, applied to thrombus embolization and medical devices.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ NAVIGATION (same on every page; aria-current marks this page) ============ -->
+<header class="site-header">
+  <div class="wrap">
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav">
+      <a href="index.html">Home</a>
+      <a href="research.html" aria-current="page">Research</a>
+      <a href="publications.html">Publications</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="code.html">Code</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ PAGE INTRO ============ -->
+  <div class="page-intro">
+    <div class="wrap">
+      <h2>Research</h2>
+      <p class="leadFull">My research spans two closely interconnected directions: the <em>advancement
+    of computational methodologies</em> and their application 
+    to <em>clinically relevant biomedical problems</em>. The challenges arising 
+    from biomedical applications motivate the development of new numerical 
+    methods, while advances in these methods enable deeper investigations 
+    into the underlying physics. Below, I present the <em>core methodological areas</em> that constitute 
+    my computational toolkit, followed by the <em>biomedical applications</em> 
+    that drive its development.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <h2 style="grid-column: 1 / -1;">Core Computational Modeling</h2>
+      </div>
+
+      <!-- ===== CORE AREA 1: Peridynamics ===== -->
+      <article class="feature" style="--pic: 40%;" id="fracture">
+        <figure class="feature-fig" data-file="images/research/peridynamics.png">
+          <img src="images/research/peridynamics.png" alt="Peridynamics for soft-tissue fracture" onerror="this.remove()">
+        </figure>
+        <div class="feature-text">
+          <h3>Peridynamics for soft-tissue fracture</h3>
+          <p>Predicting the failure of soft biological tissues is challenging within classical continuum mechanics 
+             because its governing differential equations are not well-defined at crack surfaces. 
+             I employ peridynamics, a <em>nonlocal reformulation</em> of continuum mechanics whose integral governing equations 
+             accommodate discontinuities without explicit crack tracking. 
+             My self-developed solver implements <em>non-ordinary state-based</em> peridynamics to capture the 
+             nonlinear, large-deformation response of soft materials and their failure through progressive damage 
+             and fracture. </p>
+        </div>
+      </article>
+
+      <!-- ===== CORE AREA 2: Fluid–structure interaction ===== -->
+      <article class="feature flip" style="--pic: 40%;" id="fsi">
+        <figure class="feature-fig" data-file="images/research/fsi.png">
+          <img src="images/research/fsi.png" alt="Coupled peridynamics and CFD simulation" onerror="this.remove()">
+        </figure>
+        <div class="feature-text">
+          <h3>Fluid&ndash;Structure Interaction</h3>
+          <p>Clinically significant phenomena such as thrombus embolization (whose sequelae include stroke), rupture of vascular aneurysms, 
+             and mechanical failure of heart valve leaflets, involve interactions between fluid forces and the nonlinear deformation 
+             and failure of soft materials. To resolve these phenomena, I couple my peridynamics solver with finite-volume CFD in OpenFOAM 
+             using an immersed-boundary approach based on volumetric forcing. Beyond elucidating the underlying physics, 
+             my research focuses on developing <em>computationally efficient coupling strategies</em>, rigorously establishing their 
+             conservation properties, and quantifying numerical errors in coupling particle clouds with <em>arbitrary unstructured 
+             polyhedral meshes</em>.</p>
+        </div>
+      </article>
+
+      <!-- ===== CORE AREA 3: Multiphase blood flow ===== -->
+      <article class="feature" style="--pic: 40%;" id="multiphase">
+        <figure class="feature-fig" data-file="images/research/multiphase.png">
+          <img src="images/research/multiphase.png" alt="Red-cell distribution in a two-phase blood flow simulation" onerror="this.remove()">
+        </figure>
+        <div class="feature-text">
+          <h3>Multiphase Modeling of Blood Flow</h3>
+          <p>Blood is a dense suspension of deformable red blood cells whose spatial distribution governs local viscosity, 
+             platelet transport, and thrombus formation. To capture these phenomena at the meso- and macroscale, 
+             I developed a <em>homogenized two-phase framework</em> based on <em>diffusion-flux theory</em>, 
+             with a <em>slip-velocity formulation</em> derived from the two-phase momentum equations. The framework captures red blood cell transport 
+             and cell-free layer formation at nearly the computational cost of a single-phase model, enabling 
+             physically accurate modeling of blood rheology at device and vascular scales.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       APPLICATIONS (same layout as the core areas)
+       ===================================================================== -->
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <h2 style="grid-column: 1 / -1;">Application Areas</h2>
+      </div>
+
+      <!-- ===== APPLICATION 1: Thrombus embolization ===== -->
+      <article class="feature" style="--pic: 40%;" id="embolization">
+        <figure class="feature-fig" data-file="images/research/embolization.png">
+          <img src="images/research/embolization.png" alt="Simulated blood clot fragmenting under flow" onerror="this.remove()">
+        </figure>
+        <div class="feature-text">
+          <h3>Thrombus Embolization</h3>
+          <p>Thrombus embolization&mdash;the detachment of a blood clot either 
+            <em>en-bloc</em> or in fragments resulting from <em>fracture</em>, 
+            followed by transport through the bloodstream&mdash;can lead to 
+            life-threatening conditions such as 
+            <a href="https://my.clevelandclinic.org/health/diseases/embolic-stroke">ischemic stroke</a> 
+            and 
+            <a href="https://www.mayoclinic.org/diseases-conditions/pulmonary-embolism/symptoms-causes/syc-20354647">pulmonary embolism</a>.
+            Yet, despite its potentially devastating consequences, the fundamental mechanics that determine when, where, and how a thrombus breaks apart remain poorly understood, 
+            largely because <em>these processes are exceptionally difficult to resolve experimentally</em>. To elucidate the physics numerically, 
+            I employ my coupled peridynamics&ndash;CFD framework to predict how thrombi deform, accumulate damage, fracture, and 
+            embolize under hemodynamic loading.</p>
+        </div>
+      </article>
+
+      <!-- ===== APPLICATION 2: Aspiration thrombectomy ===== -->
+      <article class="feature flip" style="--pic: 47%;" id="thrombectomy">
+        <figure class="feature-fig" data-file="images/research/thrombectomy.png">
+          <img src="images/research/thrombectomy.png" alt="Simulated clot being drawn into an aspiration catheter" onerror="this.remove()">
+        </figure>
+        <div class="feature-text">
+          <h3>Aspiration Thrombectomy</h3>
+          <p><a href="https://baledoneen.com/conditions/aspiration-thrombectomy-devices/">Aspiration thrombectomy</a> is a 
+              minimally invasive intervention aimed at restoring cerebral blood flow in patients with acute ischemic stroke. 
+              However, clot fracture during retrieval can cause downstream embolization, obstructing smaller cerebral vessels, 
+              exacerbating brain tissue damage, and compromising neurological recovery. I employ the coupled peridynamics&ndash;CFD 
+              framework to resolve clot deformation, ingestion, and fracture during aspiration, with the goal of guiding catheter 
+              design and procedural strategies to minimize embolization and improve patient outcomes.</p>
+        </div>
+      </article>
+
+      <!-- ===== APPLICATION 3: Stochastic thrombogenesis ===== -->
+      <article class="feature" style="--pic: 35%;" id="devices">
+        <figure class="feature-fig" data-file="images/research/stochasticThrombosis.png">
+          <img src="images/research/stochasticThrombosis.png" alt="Stochastic thrombus formation on a textured surface, two realizations" onerror="this.remove()">
+        </figure>
+        <div class="feature-text">
+          <h3>Stochastic Thrombogenesis</h3>
+          <p>Ventricular assist devices 
+            <a href="https://www.mayoclinic.org/tests-procedures/ventricular-assist-device/about/pac-20384529">(VADs)</a>, 
+            cannulae, and artificial organs expose blood to foreign surfaces, increasing 
+            the risk of thrombosis. I am developing <em>stochastic computational models</em> of platelet 
+            deposition and thrombus growth on textured biomaterial surfaces. By 
+            accounting for the inherently probabilistic nature of platelet attachment 
+            and aggregation, these models aim to capture the physiological variability 
+            of thrombus formation that conventional deterministic models overlook. </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       EARLIER WORK (compact boxes)
+       ===================================================================== -->
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <h4 style="grid-column: 1 / -1;">Undergraduate Research</h4>
+      </div>
+      <div class="rgrid three">
+        <!-- ===== Cardiovascular image registration ===== -->
+        <article class="rbox" id="imaging">
+          <h3>Multi-Modal Image Registration</h3>
+          <p> As a research assistant at the <a href="">Edelman Lab</a> at MIT, I developed <em>simple metrics</em> 
+              for non-rigid registration of 3D vascular image stacks from different modalities (IVUS and OCT). Registration was used 
+              to gauge the efficacy of surgical interventions such as atherectomy.
+              The work was published in <a class="btn btn-sm" href="https://doi.org/10.1117/1.JMI.9.4.044006">Article Link</a> and further extended to CT images <a class="btn btn-sm" href="https://ieeexplore.ieee.org/iel8/42/4359023/10706932.pdf">Article Link</a>.</p>
+        </article>
+        <!-- ===== Pulsating heat pipes ===== -->
+        <article class="rbox" id="thermal">
+          <h3>Pulsating Heat Pipes</h3>
+          <p>During my summer intership in 2019 at <a href="https://www.ensma.fr/en/">ISAE-ENSMA</a>, France, I experimentally characterized the wettability of different working fluids on oxidized and non-oxidized copper surfaces using the sessile drop technique. These contact angle measurements helped elucidate the role of fluid&ndash;solid interfacial properties in governing the thermal performance of pulsating heat pipes.
+             <a class="btn btn-sm" href="https://www.sciencedirect.com/science/article/pii/S1290072922001375">Article Link</a>
+          </p>
+        </article>
+        <!-- ===== Image-based materials characterization ===== -->
+        <article class="rbox" id="materials">
+          <h3>Image-Based Materials Characterization</h3>
+          <p>During my summer intership in 2017 at <a href="https://www.cmeri.res.in/">CMERI</a>, India, I helped develop an image-processing framework to estimate 
+            mechanical properties of stainless steel directly from fractographs. Extracted void morphology from SEM images exhibited strong correlations with experimentally measured yield strength and ductility.
+          <a class="btn btn-sm" href="https://www.sciencedirect.com/science/article/pii/S0263224118310431">Article Link</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER (same on every page) ============ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 Abhishek Karmakar</span>
+    <span>Last updated November 2026</span>
+  </div>
+</footer>
+
+<!-- ============ SCRIPTS ============ -->
+<script>
+  // Menu button on small screens
+  const t = document.querySelector('.nav-toggle'), n = document.getElementById('nav');
+  t.addEventListener('click', () => { const o = n.classList.toggle('open'); t.setAttribute('aria-expanded', o); });
+</script>
+<script src="ripple.js"></script>
+</body>
+</html>

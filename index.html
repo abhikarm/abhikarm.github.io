@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<!-- Home — Abhishek Karmakar. Plain HTML; all styling is in style.css. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abhishek Karmakar — Computational Biomechanics</title>
+<meta name="description" content="Abhishek Karmakar: computational biomechanics of blood flow, thrombus mechanics, and peridynamics coupled with CFD.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ NAVIGATION (same on every page; aria-current marks this page) ============ -->
+<header class="site-header">
+  <div class="wrap">
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="research.html">Research</a>
+      <a href="publications.html">Publications</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="code.html">Code</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ============ HERO: name, title, one-paragraph intro, buttons ============ -->
+  <div class="hero">
+    <div class="wrap">
+      <!-- Name and affiliation: full width, one line each -->
+      <div class="hero-head">
+        <h1>Abhishek Karmakar</h1>
+        <!-- Your current job title / institution -->
+        <p class="role">Postdoctoral Associate in the 
+           <a href="https://www.duffield.cornell.edu/people/james-francis-antaki/">Antaki</a> Lab at 
+           <a href="https://www.cornell.edu/">Cornell University</a>.</p>
+      </div>
+
+      <!-- Intro and buttons: left column -->
+      <div class="hero-text">
+        <p class="lead">
+            My research seeks to understand the <em>fundamental physical mechanisms</em>
+            governing clinically relevant biomedical phenomena through <em>computational mechanics</em>. 
+            Adopting a <em>first-principles approach</em>, I <em>develop</em> and <em>validate</em> numerical methods to investigate 
+            the mechanics of fluids (multiphasic interactions), solids (deformation 
+            and fracture), and the complex interaction between the two continua 
+            (fluid&ndash;structure interaction). My goal is to use computational models to elucidate the complex physical processes 
+            underlying clinically relevant biomedical phenomena, particularly those that are difficult to resolve experimentally. 
+            I aim to translate this understanding into predictive tools that guide medical device design and the development of more 
+            effective therapeutic strategies. Explore my <a href="research.html">research</a> 
+            and <a href="gallery.html">gallery</a> for my current and past work.
+        </p>
+        <div class="actions">
+          <a class="btn" href="docs/Resume_Final.pdf">
+          	<img src="icons/resume.png" alt="" class="btn-icon">Resume</a>
+          <a class="btn" href="https://scholar.google.com/citations?user=RO-Q-0EAAAAJ&amp;hl=en">
+          	<img src="icons/scholar.png" alt="" class="btn-icon">Google Scholar</a>
+          <a class="btn" href="https://www.linkedin.com/in/abhi-karmakar">
+          	<img src="icons/linkedIn.png" alt="" class="btn-icon">LinkedIn</a>
+        </div>
+      </div>
+
+      <!-- ============ PICTURE SLIDESHOW ============
+           Shows pictures from gallery.html in random order, changing every few seconds.
+           Each gallery item is used: its poster="…" picture if it has one, an <img> if it is a picture,
+           or otherwise a still frame from the video itself.
+           Shows 2 pictures stacked when the space beside the intro is tall enough, otherwise 1. -->
+      <div class="hero-posters" aria-label="Pictures from the gallery">
+        <figure class="poster-slot"><a href="gallery.html"></a><figcaption></figcaption></figure>
+        <figure class="poster-slot"><a href="gallery.html"></a><figcaption></figcaption></figure>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ CONTACT (the "Contact" link in the menu jumps here) ============
+       To add a line, copy one <li> ... </li>. -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p class="leadFull">I am happy to discuss research, collaborations, and opportunities. Email is the best way to reach me.</p>
+      <ul class="contact-list">
+        <li><span class="k">Email</span><a href="mailto:ak944@cornell.edu">ak944@cornell.edu</a></li>
+        <li><span class="k">Office</span><a href="https://events.cornell.edu/weill_hall#about_map">Weill Hall, Room 108</a></li>
+        <li><span class="k">Google Scholar</span><a href="https://scholar.google.com/citations?user=RO-Q-0EAAAAJ&amp;hl=en">Profile</a></li>
+        <li><span class="k">ORCID</span><a href="https://orcid.org/0000-0001-7131-7636">0000-0001-7131-7636</a></li>
+        <li><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/abhi-karmakar">abhi-karmakar</a></li>
+        <li><span class="k">Resume</span><a href="docs/Resume_Final.pdf">Download (PDF)</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER (same on every page) ============ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 Abhishek Karmakar</span>
+    <span>Last updated November 2026</span>
+  </div>
+</footer>
+<!-- ============ SCRIPTS ============ -->
+<script>
+  // Menu button on small screens
+  const t = document.querySelector('.nav-toggle'), n = document.getElementById('nav');
+  t.addEventListener('click', () => { const o = n.classList.toggle('open'); t.setAttribute('aria-expanded', o); });
+  // Picture slideshow: random pictures from the gallery, 1 or 2 at a time depending on the space
+  (async () => {
+    const box = document.querySelector('.hero-posters'); if (!box) return;
+    const hero = box.closest('.hero'), slots = [...box.querySelectorAll('.poster-slot')];
+    const textCol = hero.querySelector('.hero-text');
+    const SECONDS = 2.5;                     // time each picture is fully shown (plus the fade)
+    // Used only if gallery.html can't be read (e.g. when opening the file directly on your computer).
+    // Keep it in step with gallery.html: poster = picture file, caption = text under it.
+    const FALLBACK = [
+      { poster: 'videos/E_Full_Ingestion_Poster.png', caption: 'In silico Thrombectomy (Full Ingestion).' },
+      { poster: 'videos/E_Partial_Ingestion_Poster.png', caption: 'In silico Thrombectomy (Partial Ingestion).' },
+      { poster: 'videos/E_Homogeneous_Clot_Poster.png', caption: 'Flow induced delamination of a blood clot anchored inside a polycarbonate tube. <em>Leading</em> edge detachment under <em>homogeneous</em> material property assumptions.' },
+      { poster: 'videos/E_Heterogeneous_Clot_Poster.png', caption: 'Flow induced delamination of a blood clot anchored inside a polycarbonate tube. <em>Trailing</em> edge detachment under <em>heterogeneous</em> material property assumptions.' },
+      { poster: 'videos/E_Thrombus_Embolization_Demo_Poster.png', caption: 'Simulation of thrombus embolization, capturing the interplay between fluid dynamics and thrombus mechanics, including adhesive and cohesive fracture. Flow is from left to right.' },
+      { poster: 'videos/E_Rausch_Poster.png', caption: 'Peridynamics simulation of Mode I fracture of a blood clot.' },
+      { poster: 'videos/E_Tensile_Loading_Thin_Plates_Poster.png', caption: 'Peridynamics simulation of tensile loading of thin plates.' },
+      { poster: 'videos/E_Non_Uniform_Adhesive_Fracture_Poster.png', caption: 'Simulation of <em>non-uniform</em> adhesive fracture of a blood clot from its anchoring surface. Top showing evolution of stresses and bottom showing the progression of damage front.' },
+      { poster: 'videos/E_Column_Under_Twist_Poster.png', caption: 'Peridynamic simulation of a column under twist. Particles are colored by displacements.' },
+      { poster: 'videos/E_RBC_Cell_Free_Layer.jpg', caption: 'Red blood cell free zones in an expansion channel. Hematocrit (alphaRBC) = volume fraction of RBCs.' }
+    ];
+    let list = [];
+    try {
+      const doc = new DOMParser().parseFromString(await (await fetch('gallery.html')).text(), 'text/html');
+      list = [...doc.querySelectorAll('.gitem:not([data-slideshow="no"])')].map(f => {
+        const v = f.querySelector('video'), im = f.querySelector('img');
+        return { poster: v?.getAttribute('poster') || im?.getAttribute('src'),
+                 video: v?.getAttribute('src'),
+                 caption: (f.querySelector('figcaption')?.innerHTML || '').trim() };
+      }).filter(x => x.poster || x.video);
+    } catch (e) {}
+    if (!list.length) list = FALLBACK;
+
+    // The picture element for one item: the poster image, or a paused frame of the video
+    const makeMedia = item => {
+      if (item.poster) { const i = new Image(); i.src = item.poster; i.alt = item.caption.replace(/<[^>]+>/g, ''); return i; }
+      const v = document.createElement('video');
+      v.src = item.video + '#t=0.5'; v.muted = true; v.playsInline = true; v.preload = 'auto';
+      v.setAttribute('aria-label', item.caption.replace(/<[^>]+>/g, '')); return v;
+    };
+
+    const shuffle = a => { for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+    let order = [], pos = 0;
+    const take = () => { if (pos >= order.length) { order = shuffle([...list.keys()]); pos = 0; } return list[order[pos++]]; };
+
+    // Learn every picture's shape (width / height) before the first pictures are shown
+    const ratio = new Map(), natural = new Map();
+    const learned = Promise.all(list.map(item => new Promise(done => {
+      if (item.poster) { const i = new Image(); i.onload = () => { ratio.set(item, i.naturalWidth / i.naturalHeight); natural.set(item, i.naturalWidth); done(); }; i.onerror = done; i.src = item.poster; }
+      else { const v = document.createElement('video'); v.preload = 'metadata';
+             v.onloadedmetadata = () => { ratio.set(item, v.videoWidth / v.videoHeight); natural.set(item, v.videoWidth); done(); }; v.onerror = done; v.src = item.video; }
+    })));
+    const ar = item => ratio.get(item) || 16 / 9;          // until known, assume a wide picture
+    // A picture is never shown wider than its real size (enlarging makes it blurry)
+    const widthAt = (item, w) => Math.min(w, natural.get(item) || w);
+
+    // Height a caption takes at a given width (measured in a hidden copy of a slot)
+    const probe = slots[0].cloneNode(true); probe.removeAttribute('hidden'); probe.classList.add('poster-probe'); probe.setAttribute('aria-hidden', 'true');
+    Object.assign(probe.style, { position: 'absolute', visibility: 'hidden', left: '-9999px' });
+    box.appendChild(probe);
+    const capHeight = (item, w) => { probe.style.width = w + 'px'; const c = probe.querySelector('figcaption'); c.innerHTML = item.caption; return c.offsetHeight + 6; };
+
+    const MIN_SCALE = 0.75;   // two pictures are shown only if each can be at least 75% of the column width
+    const GAP = 16;           // space between two stacked boxes (px)
+    const BOX = 22;           // a box's padding + border on both sides (px), matches style.css
+    const FADE = 600;         // fade-out / fade-in time (ms), matches style.css
+    let shown = new Set();
+    const pick = () => { let item = take(), tries = 0; while (shown.has(item) && tries++ < list.length) item = take(); return item; };
+
+    // Lay out a set of pictures stacked in the column. Every box keeps the full column width, so captions
+    // never get squeezed; only the pictures inside shrink (together) until pictures + captions + boxes fit
+    // the intro's height. Returns the picture scale (1 = full column width).
+    const layout = (items, Wi, H) => {
+      const height = sc => items.reduce((t, it) => t + widthAt(it, sc * Wi) / ar(it) + capHeight(it, Wi) + BOX, 0) + GAP * (items.length - 1);
+      if (height(1) <= H) return 1;
+      let lo = 0.1, hi = 1;
+      for (let k = 0; k < 14; k++) { const mid = (lo + hi) / 2; if (height(mid) <= H) lo = mid; else hi = mid; }
+      return lo;
+    };
+
+    const fill = () => {
+      hero.classList.add('has-media');                       // lay out the picture column before measuring it
+      const W = box.clientWidth, Wi = W - BOX, H = textCol.getBoundingClientRect().height - 6;   // 6 px of slack
+      const phone = window.innerWidth <= 860;
+      const first = pick(); let items = [first];
+      if (list.length > 2) {
+        // Gauge: find a partner that fits with the first picture at a good size.
+        // Try the upcoming pictures in shuffled order; if none fits, show the first picture alone.
+        const upcoming = [...order.slice(pos), ...shuffle([...list.keys()])].map(k => list[k]);
+        const partner = upcoming.find(it => it !== first && !shown.has(it) &&
+                                            (phone || layout([first, it], Wi, H) >= MIN_SCALE));
+        if (partner) {
+          items.push(partner);
+          const k = order.indexOf(list.indexOf(partner), pos);          // use it up from this round
+          if (k >= 0) { order.splice(k, 1); }
+        }
+      }
+      const sc = phone ? 1 : layout(items, Wi, H);
+      const loads = [];
+      slots.forEach((slot, k) => {
+        const item = items[k]; slot.hidden = !item; if (!item) return;
+        const media = makeMedia(item);
+        slot.querySelector('figcaption').innerHTML = item.caption;
+        slot.querySelector('a').replaceChildren(media);
+        if (phone) { slot.style.width = ''; media.style.width = ''; media.style.height = ''; media.style.maxWidth = (natural.get(item) || '') && natural.get(item) + 'px'; }
+        else {
+          const w = widthAt(item, sc * Wi);
+          media.style.width = w + 'px'; media.style.height = (w / ar(item)) + 'px';
+          slot.style.width = (Wi + BOX) + 'px';              // the box keeps the full column width
+        }
+        loads.push(media.decode ? media.decode().catch(() => {}) : Promise.resolve());
+      });
+      shown = new Set(items);
+      return Promise.all(loads);
+    };
+
+    // Cycle: show, wait, fade out, swap, fade back in once the new pictures are ready
+    const cycle = async () => {
+      box.classList.add('fading'); await new Promise(r => setTimeout(r, FADE));
+      await fill(); box.classList.remove('fading');
+      setTimeout(cycle, SECONDS * 1000 + FADE);
+    };
+    await Promise.race([learned, new Promise(r => setTimeout(r, 4000))]);   // don't wait forever on a slow connection
+    // Very wide pictures (e.g. long tube views) would become thin strips in this narrow column: leave them out.
+    // They still appear on the gallery page. Raise MAX_WIDE to let wider pictures in.
+    const MAX_WIDE = 2.4;     // width / height
+    const fits = list.filter(it => ar(it) <= MAX_WIDE);
+    if (fits.length) list = fits;
+    fill().then(() => setTimeout(cycle, SECONDS * 1000));
+    let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(fill, 200); });
+  })();
+</script>
+<!-- <script src="ripple.js"></script>   (ripples turned off on the home page) -->
+</body>
+</html>

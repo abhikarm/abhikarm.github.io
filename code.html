@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!-- Code — Abhishek Karmakar. Plain HTML; all styling is in style.css. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code — Abhishek Karmakar</title>
+<meta name="description" content="Abhishek Karmakar: computational biomechanics of blood flow, thrombus mechanics, and peridynamics coupled with CFD.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ NAVIGATION (same on every page; aria-current marks this page) ============ -->
+<header class="site-header">
+  <div class="wrap">
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav">
+      <a href="index.html">Home</a>
+      <a href="research.html">Research</a>
+      <a href="publications.html">Publications</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="code.html" aria-current="page">Code</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="page-intro">
+    <div class="wrap">
+      <!-- Page heading and intro -->
+      <h1>Coming soon!</h1>
+
+      <p class="leadFull">The computational framework underlying my research is built around a
+        <em>self-developed peridynamics solver</em> that implements non-ordinary
+        state-based peridynamics. The solver is coupled with
+        <a href="https://www.openfoam.com/">OpenFOAM</a> to resolve complex
+        fluid–structure interactions. The coupling methodology is
+        <em>mesh-agnostic</em>, making the framework particularly versatile
+        for problems involving complex geometries and arbitrary mesh topologies.</p>
+
+      <p class="leadFull"><strong>I am currently extending the framework's capabilities and
+        preparing it for public release.</strong> In the meantime, interested readers
+        can refer to my publications for details on the numerical formulations and
+        coupling strategies:
+        <a class="btn btn-sm" href="https://doi.org/10.1002/cnm.70118">Peridynamics Only</a>
+        <a class="btn btn-sm" href="https://doi.org/10.1016/j.cma.2026.119049">Coupled Peridynamics&ndash;CFD</a>.
+      </p>
+    </div>
+  </div>
+</main>
+
+<!-- ============ FOOTER (same on every page) ============ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 Abhishek Karmakar</span>
+    <span>Last updated November 2026</span>
+  </div>
+</footer>
+<!-- ============ SCRIPTS ============ -->
+<script>
+  // Menu button on small screens
+  const t = document.querySelector('.nav-toggle'), n = document.getElementById('nav');
+  t.addEventListener('click', () => { const o = n.classList.toggle('open'); t.setAttribute('aria-expanded', o); });
+</script>
+<script src="ripple.js"></script>
+</body>
+</html>

@@ -1,0 +1,402 @@
+/* ---------- 1. fonts & colors ---------- */
+/* Latin Modern: the font LaTeX uses (GUST Font License, see fonts/). */
+@font-face { font-family: "Latin Modern Roman"; src: url("fonts/lmroman10-regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Latin Modern Roman"; src: url("fonts/lmroman10-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Latin Modern Roman"; src: url("fonts/lmroman10-bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Latin Modern Roman"; src: url("fonts/lmroman10-bolditalic.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Latin Modern Mono"; src: url("fonts/lmmono10-regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+
+:root {
+  --paper: #fcefee;       /* page background */
+  --paper-2: #f8e0de;     /* boxes */
+  --ink: #2a1517;         /* main text */
+  --muted: #6d4c50;       /* secondary text */
+  --rule: #ecc9c6;        /* thin divider lines */
+  --accent: #b4283c;      /* red labels, links, highlights */
+  --accent-soft: #f5c6c3; /* placeholder highlight */
+  --serif: "Latin Modern Roman", "Computer Modern Serif", "CMU Serif", Georgia, serif;
+  --mono: "Latin Modern Mono", "CMU Typewriter Text", Menlo, monospace;
+  --max: 67.5rem;         /* content width */
+}
+
+/* ---------- 2. page basics ---------- */
+* { box-sizing: border-box; }
+
+/* SCALING: every size is in rem, so the whole site scales with this
+   root size (~14px on phones, 16px on a laptop, up to 22px on 4K). */
+html {
+  background: var(--paper);
+  font-size: clamp(14px, 10.86px + 0.357vw, 22px);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: transparent; /* lets the ripple canvas behind show through */
+  color: var(--ink);
+  font: 1.188rem/1.6 var(--serif);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 0.1875rem; }
+a:hover { color: var(--accent); }
+img { max-width: 100%; display: block; }
+
+/* .wrap centers content and limits its width */
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.75rem; }
+
+/* header & navigation */
+.site-header {
+  border-bottom: 1px solid var(--rule);
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+}
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 4rem; }
+.nav { display: flex; gap: 1.75rem; }
+.nav a {
+  font-family: var(--mono); font-size: 1.2rem; letter-spacing: 0.06em; text-transform: uppercase;
+  text-decoration: none; color: var(--muted); padding: 0.375rem 0; border-bottom: 2px solid transparent;
+}
+.nav a:hover, .nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
+.nav-toggle { display: none; background: none; border: 2px solid var(--rule); color: var(--ink); font: 0.8125rem var(--mono); padding: 0.375rem 0.625rem; border-radius: 0.25rem; cursor: pointer; }
+
+/* ripple background (ripple.js): canvas fixed behind the content */
+#ripples { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
+main, .site-footer { position: relative; z-index: 1; }
+
+/* ---------- 3. typography ---------- */
+h1, h2, h3, h4{ font-family: var(--serif); font-weight: 600; letter-spacing: 0; line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2.75rem, 3.5vw, 4.75rem); }
+h2 { font-size: clamp(1.75rem, 2.0vw, 2.35rem); }
+h3 { font-size: 1.5rem; }
+h4 { font-size: clamp(1.75rem, 2.0vw, 2.35rem); text-align: center;}
+/* .eyebrow = small red uppercase label above a heading */
+.eyebrow {
+  font-family: var(--mono); font-size: 0.8438rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--accent); margin: 0 0 1.125rem;
+}
+/* .lead = larger intro text */
+.lead { font-size: 1.25rem; line-height: 1.6; color: var(--muted); max-width: 34em; }
+.lead, .prose p, .rbox p { text-align: justify; hyphens: auto; }
+
+.leadFull { font-size: 1.25rem; line-height: 1.6; color: var(--muted); text-align: justify; hyphens: auto;}
+
+/* Placeholder highlight: search the HTML for class="fill" */
+.fill {
+  background: var(--accent-soft);
+  border-bottom: 1px dashed var(--accent);
+  padding: 0 0.25rem; border-radius: 2px;
+}
+
+/* ---------- 4. sections, page intro & hero ---------- */
+section { padding: 5.5rem 0; border-bottom: 1px solid var(--rule); }
+section:last-of-type { border-bottom: 0; }
+/* label on the left, heading on the right */
+.section-head { display: grid; grid-template-columns: 13.75rem 1fr; gap: 2.5rem; align-items: baseline; margin-bottom: 2.75rem; }
+.section-head .eyebrow { margin: 0; }
+
+.page-intro { padding: 4.5rem 0 3.5rem; border-bottom: 1px solid var(--rule); }
+.page-intro-noline { padding: 4.5rem 0 3.5rem; }
+.page-intro h1 { font-size: clamp(2.5rem, 5vw, 3.75rem); margin-bottom: 1.125rem; }
+
+.hero { padding: 4.5rem 0 5rem; }
+.hero h1 { margin-bottom: 1.375rem; }
+.hero .role { font-family: var(--serif); font-style: italic; font-size: 1.375rem; margin: 0 0 1.375rem; }
+
+/* ---------- 5. buttons ---------- */
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: flex-start; gap: 0.25em;
+  font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.05em; text-transform: uppercase;
+  text-decoration: none; padding: 0.75rem 1.125rem; border: 1px solid var(--ink); border-radius: 0.1875rem;
+}
+.btn:hover { border-color: var(--accent); }
+.btn-icon { height: 1.8em; width: auto; }
+.btn:has(.btn-icon) { padding-left: 0.7rem; }
+/* small button inside text (article links) */
+.btn-sm {
+  font-size: 0.72rem;
+  padding: 0.2em 0.7em;
+  margin-left: 0.5em;
+  vertical-align: middle;
+  font-style: normal;   /* the venue line is italic; keep the button upright */
+}
+
+/* ---------- 6. figure captions (general) ---------- */
+figure figcaption {
+  font-family: var(--mono); font-size: 0.8125rem; color: var(--muted); margin-top: 0.75rem; line-height: 1.5;
+}
+
+/* ---------- 7. research boxes ----------
+   .rgrid.two = 2-column grid of boxes; .rbox = one box. */
+.rgrid { display: grid; gap: 1.375rem; }
+.rgrid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rbox {
+  display: flex; flex-direction: column;
+  background: var(--paper-2); border: 1px solid var(--rule); border-radius: 0.375rem;
+  padding: 1.375rem 1.375rem 1.25rem;
+}
+.rbox h3 { font-size: 1.375rem; margin: 0.375rem 0 0.625rem; }
+.rbox p { font-size: 0.9688rem; color: var(--muted); margin: 0 0 0.875rem; }
+.rbox .tags { display: flex; flex-wrap: wrap; gap: 0.375rem; margin: auto 0 0; padding: 0; list-style: none; }
+.rbox .tags li { font: 0.7812rem var(--mono); border: 1px solid var(--rule); background: var(--paper); padding: 0.1875rem 0.5rem; border-radius: 1.25rem; color: var(--muted); }
+.rbox .refs { margin: 0.9375rem 0 0; padding-top: 0.75rem; border-top: 1px solid var(--rule); font: 0.7812rem/1.6 var(--mono); }
+.rbox .refs a { display: block; text-decoration: none; color: var(--ink); }
+.rbox .refs a:hover { color: var(--accent); }
+.rbox .badge { display: inline-block; font: 0.75rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--paper); background: var(--accent); padding: 2px 0.4375rem; border-radius: 0.1875rem; margin-left: 0.375rem; vertical-align: 2px; }
+
+/* ---------- 8. publications (grouped by year) ----------
+   Lines only at the start and end of each year, not between papers. */
+.pub-list { list-style: none; margin: 0; padding: 0; }
+.pub { display: grid; grid-template-columns: 1fr; gap: 1.5rem; padding: 0.9rem 0; }
+.pub .title { font-family: var(--serif); font-size: 1.312rem; line-height: 1.3; margin: 0 0 0.375rem; }
+.pub .comment { font-family: var(--serif); font-size: 0.85rem; line-height: 1.3; margin: 0 0 0.375rem; }
+.pub .authors { margin: 0; font-size: 0.9688rem; }
+.pub .authors .me { font-weight: 700; }
+.pub .venue { margin: 2px 0 0; font-size: 0.9688rem; color: var(--muted); font-style: italic; }
+.year-group + .year-group { margin-top: 3.5rem; }
+.year-head { font-size: 2rem; color: var(--accent); margin-bottom: 0.75rem; }
+.year-group .pub-list { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+
+/* ---------- 9. footer ---------- */
+.site-footer { border-top: 2px solid var(--ink); padding: 1.75rem 0 3rem; font: 0.8125rem var(--mono); color: var(--muted); }
+.site-footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; }
+
+/* ---------- 10. gallery page ----------
+   gallery.html has <html class="gallery-page">: black color scheme. */
+html.gallery-page {
+  --paper: #000000;
+  --paper-2: #111111;
+  --ink: #f4eded;
+  --muted: #b8a7a9;
+  --rule: #2b2325;
+  --accent: #ff6b7d;
+  --accent-soft: #4a1d24;
+}
+
+/* ---------- masonry gallery ----------
+   Two columns of boxes; each box holds a video (or image) with its caption below. */
+.gallery-masonry {
+  column-count: 2;                  /* number of columns */
+  column-gap: 1rem;                 /* space between the columns */
+}
+
+/* One box: video on top, caption below, both inside the box */
+.gallery-masonry .gitem {
+  break-inside: avoid;              /* keep each box in one piece */
+  margin: 0 0 1rem;                 /* space below each box */
+  width: 100%;
+  background: var(--paper-2);       /* box color (dark grey on the gallery) */
+  border: 1px solid var(--rule);    /* box outline */
+  border-radius: 6px;
+  padding: 0.6rem;                  /* space between the box edge and the video */
+}
+
+/* The video or image inside the box */
+.gallery-masonry img,
+.gallery-masonry video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+}
+
+/* Caption below the video, inside the box */
+.gallery-masonry .gitem figcaption {
+  margin: 0.6rem 0.2rem 0.1rem;     /* space between the video and the caption */
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  line-height: 1.2;
+  color: var(--ink);
+  text-align: left;
+}
+
+/* A gallery box that spans both columns, at an adjustable width (default: full width) */
+.gallery-masonry .gitem.wide {
+  column-span: all;
+  width: var(--w, 100%);          /* set per figure with style="--w: 70%" */
+  margin-left: auto;              /* centers it when narrower than full width */
+  margin-right: auto;
+}
+@media (max-width: 640px) {
+  .gallery-masonry .gitem.wide { width: 100%; }   /* phones: always full width */
+}
+
+/* Round play button on each video, hidden while playing */
+.vwrap { position: relative; cursor: pointer; }
+.vwrap::after {
+  content: "▶";
+  position: absolute; inset: 0; margin: auto;
+  width: 4rem; height: 4rem; border-radius: 50%;
+  display: grid; place-items: center;
+  padding-left: 0.25rem;            /* optically centers the triangle */
+  background: rgba(55, 105, 150, 0.75);
+  color: #fff; font-size: 1.4rem;
+  pointer-events: none;
+}
+.vwrap.playing::after { display: none; }
+
+/* Phones: one column */
+@media (max-width: 640px) {
+  .gallery-masonry { column-count: 1; }
+}
+
+/* ---------- research page: picture + text rows ----------
+   <article class="feature"> = picture (or video) on the left, text on the right.
+   Add "flip" to put the picture on the right.
+   style="--pic: 40%" on a row sets the picture's width; the text takes the rest.
+   The picture box is exactly as tall as the text beside it, and the
+   picture or video scales to fit inside it. */
+.feature {
+  display: grid;
+  grid-template-columns: var(--pic, 45%) 1fr;   /* picture = x%, text = the rest */
+  gap: 2.75rem;
+  align-items: stretch;
+  padding: 2.75rem 0;
+  border-top: 1px solid var(--rule);
+}
+.feature.flip { grid-template-columns: 1fr var(--pic, 45%); }   /* picture on the right */
+.feature.flip .feature-fig { order: 2; }                         /* move the picture into the right column */
+.section-head + .feature { border-top: 0; padding-top: 0; }
+
+/* Picture box (holds an <img>, a <video>, or a hover-play video in a .vwrap) */
+.feature-fig {
+  position: relative;
+  margin: 0;
+  min-height: 14rem;                   /* never shorter than this, even beside short text */
+  overflow: hidden;
+}
+.feature-fig img,
+.feature-fig video,
+.feature-fig .vwrap {
+  position: absolute; inset: 0;        /* fills the box without making it taller */
+  width: 100%; height: 100%;
+}
+.feature-fig img,
+.feature-fig video {
+  object-fit: contain;                 /* whole figure visible; use "cover" to fill and crop */
+}
+.feature-fig .vwrap video { position: static; }   /* inside a .vwrap, the wrapper does the filling */
+
+/* Placeholder (shows the expected file name) until the picture or video exists */
+.feature-fig:not(:has(img, video)) { display: grid; place-items: center; }
+.feature-fig:not(:has(img, video))::before {
+  content: attr(data-file);
+  font: 0.8rem var(--mono); color: var(--muted);
+  border: 1px dashed var(--rule); padding: 0.5rem 0.75rem; border-radius: 3px;
+}
+
+/* Text block */
+.feature-text { align-self: center; }
+.feature-num { font: 0.85rem var(--mono); color: var(--accent); letter-spacing: 0.06em; }
+.feature-text h3 { font-size: 1.6rem; margin: 0.35rem 0 0.8rem; }
+.feature-text p { margin: 0; text-align: justify; hyphens: auto; }
+.feature-text .badge {
+  display: inline-block; font: 0.75rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--paper); background: var(--accent);
+  padding: 2px 0.4375rem; border-radius: 0.1875rem; margin-left: 0.5rem; vertical-align: 0.3em;
+}
+.feature-refs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.1rem; }
+.feature-refs .btn-sm { margin-left: 0; }
+
+/* Three-column grid of small boxes (earlier work) */
+.rgrid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* Tablets and phones: stack picture above text, picture or video at its natural size */
+@media (max-width: 860px) {
+  .feature, .feature.flip { grid-template-columns: 1fr; gap: 1.5rem; }
+  .feature.flip .feature-fig { order: 0; }     /* picture back on top when stacked */
+  .feature-fig { min-height: 0; }
+  .feature-fig img,
+  .feature-fig video,
+  .feature-fig .vwrap { position: static; height: auto; }
+  .feature-fig:not(:has(img, video)) { aspect-ratio: 4 / 3; }
+  .rgrid.three { grid-template-columns: 1fr; }
+}
+
+/* ---------- 11. contact section (home page) & extras ----------
+   .contact-list is the Contact section on index.html. .two-col, .prose
+   and .event are not used right now (kept for an About section and
+   for life events in publications). */
+.two-col { display: grid; grid-template-columns: 13.75rem 1fr; gap: 2.5rem; }
+.prose { max-width: 40em; }
+.prose p { margin: 0 0 1.1em; }
+.contact { border-top: 1px solid var(--rule); }
+.contact h2 { margin-bottom: 0.75rem; }
+.contact .leadFull { margin: 0 0 1.75rem; }
+.contact-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.5rem; }
+.contact-list li { padding: 0.875rem 0; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.contact-list a { text-align: right; overflow-wrap: anywhere; }
+.contact-list .k { font: 0.8438rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding-top: 0.1875rem; }
+.icon { height: 1.25rem; width: auto; vertical-align: middle; display: inline-block; }
+
+.event {
+  display: flex; gap: 1rem; align-items: baseline;
+  padding: 0.9rem 1.1rem; margin: 0.75rem 0;
+  background: var(--paper-2);
+  border-left: 3px solid var(--accent);
+  border-radius: 3px;
+}
+.event-date { font: 0.85rem var(--mono); color: var(--accent); white-space: nowrap; }
+.event-text { font-style: italic; }
+
+/* ---------- 12. mobile layout ----------
+   Under 860px: one-column hero and section heads.
+   Under 640px: menu behind a "Menu" button, everything in one column. */
+@media (max-width: 860px) {
+  .section-head, .two-col { grid-template-columns: 1fr; gap: 1.75rem; }
+  .contact-list { grid-template-columns: 1fr; }
+  section { padding: 4rem 0; }
+}
+@media (max-width: 640px) {
+  .nav-toggle { display: block; }
+  .nav { display: none; position: absolute; top: 4rem; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--paper); border-bottom: 1px solid var(--rule); padding: 0.5rem 1.75rem 1rem; }
+  .nav.open { display: flex; }
+  .nav a { padding: 0.75rem 0; border-bottom: 1px solid var(--rule); }
+  .pub { gap: 0.375rem; }
+  .rgrid.two { grid-template-columns: 1fr; }
+  .gallery-masonry { column-count: 1; }
+}
+
+/* ---------- home page hero: name/affiliation on top, intro left, pictures right ---------- */
+.hero .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);   /* intro : pictures width */
+  column-gap: 3rem; row-gap: 0;
+  align-items: start;
+}
+.hero-head { grid-column: 1 / -1; margin-bottom: 0.5rem; }
+.hero-head h1, .hero-head .role { white-space: nowrap; }      /* one line each */
+.hero:not(.has-media) .hero-text { grid-column: 1 / -1; }      /* no pictures yet: intro uses the full width */
+
+/* ---------- picture slideshow (right of the intro) ----------
+   Each picture sits in a box with its caption; the script sizes them to fit beside the intro. */
+.hero-posters {
+  align-self: center;                  /* centered beside the intro */
+  display: flex; flex-direction: column; align-items: center; gap: 16px;
+  transition: opacity 0.6s ease;       /* gradual change between pictures (keep in step with FADE in the script) */
+}
+.hero-posters.fading { opacity: 0; }
+.poster-slot {
+  margin: 0; max-width: 100%;
+  background: var(--paper-2);
+  border: 1px solid var(--rule);       /* box around each picture: 1px border + 10px padding = BOX 22 in the script */
+  border-radius: 6px;
+  padding: 10px;
+}
+.poster-slot[hidden] { display: none; }
+.poster-slot a { display: block; line-height: 0; }
+.poster-slot img, .poster-slot video { display: block; max-width: 100%; margin: 0 auto; border-radius: 3px; object-fit: contain; }
+.poster-slot figcaption {
+  margin-top: 0.5rem;
+  font: 1.2rem/1.45 var(--serif); color: var(--muted);
+  text-align: justify; hyphens: auto;
+}
+@media (prefers-reduced-motion: reduce) { .hero-posters { transition: none; } }
+
+/* Tablets and phones: name/affiliation may wrap; two pictures side by side below the intro */
+@media (max-width: 860px) {
+  .hero .wrap { grid-template-columns: 1fr; }
+  .hero-head h1, .hero-head .role { white-space: normal; }
+  .hero-posters { flex-direction: row; align-items: flex-start; margin-top: 1.5rem; }
+  .poster-slot { flex: 1; }
+  .poster-slot img, .poster-slot video { width: 100%; height: auto; }
+}
